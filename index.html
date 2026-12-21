@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Vinicius de Castro</title>
+<meta name="description" content="Vinicius de Castro, estudante de Análise e Desenvolvimento de Sistemas na Unicesumar. Projetos, formação e certificações.">
+<meta property="og:title" content="Vinicius de Castro">
+<meta property="og:description" content="Estudante de Análise e Desenvolvimento de Sistemas. Projetos, formação e certificações.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230c0c0d%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2730%27 font-weight=%27700%27 fill=%27%23ecebe8%27 text-anchor=%27middle%27%3Evc.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calmo, pessoal, poucas palavras
+   IDEA uma ficha técnica impressa: nome grande, dados alinhados em colunas finas
+   PICTURE o nome em escala de cartaz e, no projeto, uma ilustração do site entregue
+   COLOUR quase preto #0c0c0d, texto #ecebe8, cinzas quentes, azul claro #9db4ff só em detalhes
+   TYPE Geist 300 a 600, uma família só, contraste por peso e tamanho
+   LAYOUT rótulo à esquerda, conteúdo à direita; no celular tudo empilha */
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#ecebe8;--mute:#8d8b86;--dim:#5f5d58;--line:#232322;--acc:#9db4ff;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.u:hover,.u:focus-visible{background-size:100% 1px}
+:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:10;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .4s var(--ease)}
+header.sc{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.mono{font-weight:600;letter-spacing:-.02em;font-size:17px}
+nav{display:flex;gap:28px;font-size:14px;color:var(--mute)}
+nav a{transition:color .3s}
+nav a:hover{color:var(--ink)}
+@media(max-width:760px){nav .opt{display:none}nav{gap:20px}}
+</style>
+<header id="top">
+  <div class="wrap">
+    <a class="mono" href="#inicio" aria-label="Início">vc.</a>
+    <nav aria-label="Seções">
+      <a class="u" href="#sobre">Sobre</a>
+      <a class="u" href="#projetos">Projetos</a>
+      <a class="u opt" href="#formacao">Formação</a>
+      <a class="u opt" href="#experiencia">Experiência</a>
+      <a class="u" href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding-top:clamp(120px,18vh,180px);padding-bottom:clamp(48px,8vh,96px)}
+.name{font-size:clamp(56px,12.5vw,176px);font-weight:500;line-height:.92;letter-spacing:-.055em;margin:0}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line>span{display:inline-block;transform:translateY(105%);animation:up 1.3s var(--ease) forwards}
+.line:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lead{max-width:36ch;font-size:clamp(19px,2.2vw,24px);line-height:1.4;font-weight:300;color:var(--mute);margin:clamp(28px,5vh,48px) 0 0;opacity:0;animation:fade 1s var(--ease) .55s forwards}
+.lead b{color:var(--ink);font-weight:400}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(48px,9vh,96px) 0 0;border-top:1px solid var(--line);padding-top:20px}
+.spec div{opacity:0;animation:fade 1s var(--ease) forwards}
+.spec div:nth-child(1){animation-delay:.75s}.spec div:nth-child(2){animation-delay:.83s}.spec div:nth-child(3){animation-delay:.91s}.spec div:nth-child(4){animation-delay:.99s}
+.spec dt{font-size:13px;color:var(--dim);margin-bottom:6px}
+.spec dd{margin:0;font-size:15px;white-space:nowrap}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:9px;vertical-align:2px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:760px){.spec{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+</style>
+<main>
+<section class="hero wrap" id="inicio">
+  <h1 class="name"><span class="line"><span>Vinicius</span></span><span class="line"><span>Felipe</span></span></h1>
+  <p class="lead">Estudante de <b>Análise e Desenvolvimento de Sistemas</b> na Unicesumar. Procuro estágio ou vaga júnior em TI.</p>
+  <dl class="spec">
+    <div><dt>Local</dt><dd>Maringá, PR</dd></div>
+    <div><dt>Curso</dt><dd id="period">ADS</dd></div>
+    <div><dt>Horário local</dt><dd id="clock">00:00</dd></div>
+    <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>Buscando estágio em TI</dd></div>
+  </dl>
+</section>
+
+<style>
+.sec{border-top:1px solid var(--line);padding-block:clamp(64px,11vh,128px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px}
+h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
+.big{font-size:clamp(22px,2.8vw,32px);line-height:1.35;font-weight:300;letter-spacing:-.015em;margin:0;max-width:32ch}
+.big+.big{margin-top:1em;color:var(--mute)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<section class="sec wrap" id="sobre">
+  <div class="grid">
+    <h2 class="rv">Sobre</h2>
+    <div>
+      <p class="big rv">Estudo desenvolvimento web, banco de dados, programação e fundamentos de cibersegurança. Já entreguei um site para uma empresa, dei uma aula de robótica no SESI Maringá e participei do NASA Space Apps Challenge e do Hackathon by Elotech.</p>
+      <p class="big rv">Tenho interesse em desenvolvimento, suporte, infraestrutura, dados e segurança da informação. Aprendo rápido, leio documentação em inglês e trago da experiência administrativa o cuidado com organização e atendimento.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(40px,6vh,64px)}
+.case h3{font-size:clamp(30px,4.2vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1.05;margin:0 0 18px}
+.case .desc{color:var(--mute);font-size:17px;margin:0 0 28px;max-width:44ch}
+.facts{margin:0 0 28px;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--dim)}
+.facts dd{margin:0}
+.visit{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;font-size:15px;transition:border-color .3s,color .3s}
+.visit:hover{border-color:var(--acc);color:var(--acc)}
+.visit .arr{transition:transform .5s var(--ease)}
+.visit:hover .arr{transform:translate(3px,-3px)}
+.case+.case{border-top:1px solid var(--line);padding-top:clamp(48px,7vh,80px);margin-top:clamp(48px,7vh,80px)}
+.gal{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px}
+.ph{margin:0;border-radius:10px;overflow:hidden;background:#161615}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph:hover img{transform:scale(1.035)}
+.tall{grid-row:1/3}
+.tall img{aspect-ratio:896/1210}
+.flow{list-style:none;margin:0;padding:18px;border:1px solid var(--line);border-radius:10px;display:grid;gap:14px;align-content:center;counter-reset:f}
+.flow li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;font-size:14px;align-items:baseline;position:relative}
+.flow b{font-weight:500}
+.flow span{color:var(--mute)}
+.flow li+li::before{content:"";position:absolute;left:1.2em;top:-12px;width:1px;height:10px;background:var(--dim)}
+@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.case .shot,.case .gal{order:-1}}
+@media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}.tall{grid-row:auto}}
+</style>
+<style>
+.shot{margin:0}
+.shot a{display:block}
+.win{background:#e4e1db;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #2a2a29;transition:transform .9s var(--ease)}
+.shot:hover .win{transform:translateY(-6px)}
+.bar3{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#e4e1db}
+.bar3 i{width:9px;height:9px;border-radius:50%;background:#c9c5bd}
+.bar3 span{flex:1;margin-left:10px;background:#f4f2ee;border-radius:5px;font-size:11px;color:#6b6760;padding:3px 10px;white-space:nowrap;overflow:hidden}
+.win img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+</style>
+<section class="sec wrap" id="projetos">
+  <div class="grid">
+    <h2 class="rv">Projetos</h2>
+    <div>
+      <p class="big rv" style="color:var(--mute)">O que construí e ensinei até agora.</p>
+    </div>
+  </div>
+
+
+  <article class="case">
+    <div class="rv">
+      <h3>Office Pethimarca</h3>
+      <p class="desc">Site institucional de página única para uma fábrica de cadeiras e móveis corporativos de Sarandi, PR. O objetivo era mostrar o catálogo inteiro em um só lugar e levar o visitante direto para um pedido de orçamento pelo WhatsApp.</p>
+      <dl class="facts">
+        <div><dt>Tipo</dt><dd>Site institucional, página única</dd></div>
+        <div><dt>Tecnologias</dt><dd>HTML e CSS</dd></div>
+        <div><dt>Catálogo</dt><dd>5 linhas: auditório, escritório, presidente, white e escolar</dd></div>
+        <div><dt>Conteúdo</dt><dd>Catálogo por linha, vitrine de clientes, contato e orçamento via WhatsApp</dd></div>
+      </dl>
+      <a class="visit" href="https://officepethimarca.com.br">officepethimarca.com.br <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="shot rv">
+      <a href="https://officepethimarca.com.br" aria-label="Abrir o site Office Pethimarca">
+        <div class="win">
+          <div class="bar3"><i></i><i></i><i></i><span>officepethimarca.com.br</span></div>
+          <img src="img/pethimarca.jpg" width="1280" height="720" alt="Página inicial do site Office Pethimarca, com o título Cadeiras e Poltronas para cada ambiente e botões para ver o catálogo e falar no WhatsApp">
+        </div>
+      </a>
+    </figure>
+  </article>
+
+  <article class="case">
+    <div class="rv">
+      <h3>Lixeira inteligente com ESP32</h3>
+      <p class="desc">Aula de robótica que dei no SESI Maringá para o 2º ano do ensino médio. O desafio da turma foi construir uma lixeira que percebe quando alguém se aproxima e abre a tampa sozinha, sem ninguém precisar encostar. Os alunos montaram o circuito, programaram e viram o projeto funcionar na prática.</p>
+      <dl class="facts">
+        <div><dt>Onde</dt><dd>SESI Maringá, 2º ano do ensino médio</dd></div>
+        <div><dt>Meu papel</dt><dd>Planejar e dar a aula, orientar a montagem e a programação</dd></div>
+        <div><dt>Hardware</dt><dd>ESP32, sensor ultrassônico e servo motor</dd></div>
+        <div><dt>Programação</dt><dd>Arduino (C/C++)</dd></div>
+      </dl>
+      <a class="visit" href="https://www.linkedin.com/feed/update/urn:li:activity:7518345682160840704/">Ver publicação no LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="gal rv">
+      <figure class="ph tall"><img src="img/dupla.jpg" width="896" height="1210" loading="lazy" alt="Dois participantes segurando o protótipo da lixeira inteligente, com o código do projeto na tela ao fundo"></figure>
+      <figure class="ph"><img src="img/turma.jpg" width="800" height="449" loading="lazy" alt="Turma do 2º ano do SESI Maringá reunida com a lixeira inteligente"></figure>
+      <ol class="flow" aria-label="Como a lixeira funciona">
+        <li><b>Sensor</b><span>O ultrassônico mede a distância até quem chega.</span></li>
+        <li><b>ESP32</b><span>Se a pessoa está perto, o código decide abrir.</span></li>
+        <li><b>Servo</b><span>O motor gira e levanta a tampa, depois fecha.</span></li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<style>
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+a.row:hover{padding-left:14px}
+a.row:hover h3{color:var(--acc)}
+.row h3{font-size:clamp(19px,2vw,24px);font-weight:400;letter-spacing:-.015em;margin:0;transition:color .4s}
+.row p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:52ch}
+.yr{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.barw{grid-column:1/-1}
+.track{height:2px;background:var(--line);position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width 1.8s var(--ease) .2s}
+.barlab{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim);margin-top:10px;font-variant-numeric:tabular-nums}
+.sub{margin-top:clamp(48px,7vh,80px)}
+.cert{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+.thumb{display:block;padding:0;border:0;background:none;cursor:zoom-in;color:var(--mute);font:inherit;font-size:13px;text-align:left}
+.thumb img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--line);transition:transform .7s var(--ease)}
+.thumb:hover img{transform:translateY(-4px) rotate(-.6deg)}
+.thumb span{display:block;margin-top:10px;transition:color .3s}
+.thumb:hover span{color:var(--ink)}
+.part{grid-template-columns:116px minmax(0,2fr) minmax(0,1fr);align-items:center}
+.logo{display:grid;place-items:center;height:68px;background:#fff;border-radius:10px;padding:10px 14px;transition:transform .6s var(--ease)}
+.logo img{max-width:100%;max-height:48px;width:auto;height:auto;display:block}
+.part:hover .logo{transform:scale(1.04)}
+dialog{border:0;padding:0;background:none;max-width:min(92vw,1100px);opacity:0;transform:scale(.97);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+dialog[open].in{opacity:1;transform:none}
+dialog::backdrop{background:rgba(6,6,7,.86)}
+dialog img{display:block;width:100%;height:auto;border-radius:10px}
+dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid #3a3a38;border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer}
+@media(max-width:600px){.row,.cert{grid-template-columns:minmax(0,1fr)}.yr{text-align:left;grid-row:1}.part{grid-template-columns:88px minmax(0,1fr)}.part .yr{display:none}.logo{height:56px;padding:8px 10px}.logo img{max-height:40px}}
+</style>
+<section class="sec wrap" id="formacao">
+  <div class="grid">
+    <h2 class="rv">Formação</h2>
+    <div class="list">
+      <div class="row rv">
+        <div><h3>Análise e Desenvolvimento de Sistemas</h3><p>Unicesumar, tecnólogo, em andamento</p></div>
+        <div class="yr">2025 a 2027</div>
+        <div class="barw"><div class="track"><div class="fill" id="fill"></div></div><div class="barlab"><span id="pct">0% concluído</span><span>Conclusão prevista em 2027</span></div></div>
+      </div>
+      <div class="row rv">
+        <div><h3>Ensino médio</h3><p>Colégio Objetivo, concluído</p></div>
+        <div class="yr">2022 a 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid sub" id="certificacoes">
+    <h2 class="rv">Certificações</h2>
+    <div class="list">
+      <div class="row cert rv">
+        <div><h3>Cibersegurança do Zero à Prática</h3><p>Curso Santander pela Santander Open Academy. Fundamentos de segurança da informação, principais ameaças digitais e boas práticas de proteção de dados.</p></div>
+        <button class="thumb" type="button" id="open-cert" aria-label="Ver certificado em tamanho maior"><img src="img/certificado-santander.png" width="1110" height="513" loading="lazy" alt="Certificado da Santander Open Academy em nome de Vinicius Felipe Amstalden de Castro, Curso Santander Cibersegurança do Zero à Prática"><span>Ver certificado</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="experiencia">
+  <div class="grid">
+    <h2 class="rv">Experiência</h2>
+    <div class="list">
+      <div class="row rv">
+        <div><h3>Assistente administrativo</h3><p>Imobiliária Ivaiporã. Organização de documentos e controle de informações, atendimento a clientes e apoio à equipe nas demandas do dia a dia, sempre com ferramentas digitais para registrar e organizar dados.</p></div>
+        <div class="yr">2022 a 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid sub">
+    <h2 class="rv">Participações</h2>
+    <div class="list">
+      <div class="row part rv"><span class="logo"><img src="img/logo-nasa.png" width="200" height="164" alt="Logo da NASA"></span><div><h3>NASA International Space Apps Challenge</h3><p>Hackathon internacional com desafios propostos pela NASA.</p></div><div class="yr">Hackathon</div></div>
+      <div class="row part rv"><span class="logo"><img src="img/logo-elotech.png" width="300" height="67" alt="Logo da Elotech"></span><div><h3>Hackathon by Elotech</h3><p>Desenvolvimento de uma solução em equipe, com prazo curto.</p></div><div class="yr">Hackathon</div></div>
+      <div class="row part rv"><span class="logo"><img src="img/logo-oba.png" width="300" height="161" alt="Logo da OBA"></span><div><h3>Olimpíada Brasileira de Astronomia e Astronáutica</h3><p>Olimpíada nacional de astronomia e astronáutica para estudantes.</p></div><div class="yr">Olimpíada</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.sk{padding:20px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.sk p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec wrap" id="competencias">
+  <div class="grid">
+    <h2 class="rv">Competências</h2>
+    <div class="skills">
+      <div class="sk rv"><h3>Desenvolvimento web</h3><p>HTML, CSS e JavaScript</p></div>
+      <div class="sk rv"><h3>Programação</h3><p>Lógica de programação, linguagem C e orientação a objetos</p></div>
+      <div class="sk rv"><h3>Banco de dados</h3><p>MySQL e fundamentos de SQL</p></div>
+      <div class="sk rv"><h3>Sistemas e infraestrutura</h3><p>Linux, sistemas operacionais e informática em geral</p></div>
+      <div class="sk rv"><h3>Segurança da informação</h3><p>Fundamentos de cibersegurança e proteção de dados</p></div>
+      <div class="sk rv"><h3>Idiomas</h3><p>Português nativo. Inglês avançado, para documentação técnica e conversação.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .mail{display:inline-block;font-size:clamp(26px,5.4vw,68px);font-weight:500;letter-spacing:-.045em;line-height:1.05;margin:0 0 40px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;font-size:15px;color:var(--mute)}
+.links a{transition:color .3s}
+.links a:hover{color:var(--ink)}
+.copy{font:inherit;font-size:14px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:border-color .3s,color .3s}
+.copy:hover{border-color:var(--mute);color:var(--ink)}
+</style>
+<section class="sec wrap contact" id="contato">
+  <div class="grid">
+    <h2 class="rv">Contato</h2>
+    <div>
+      <p class="rv" style="margin:0 0 18px;color:var(--mute);font-size:17px">Estou aberto a estágio e vagas júnior em TI.</p>
+      <a class="mail u rv" href="mailto:viniciusfadecastro@gmail.com">viniciusfadecastro@gmail.com</a>
+      <div class="links rv">
+        <a class="u" href="https://www.linkedin.com/in/viniciusfadecastro/">LinkedIn ↗</a>
+        <button class="copy" id="copy" type="button">Copiar e-mail</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:32px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+</style>
+<dialog id="cert-dlg" aria-label="Certificado"><img src="img/certificado-santander.png" width="1110" height="513" alt="Certificado da Santander Open Academy, Curso Santander Cibersegurança do Zero à Prática"><button type="button" id="close-cert">Fechar</button></dialog>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Vinicius Felipe Amstalden de Castro</span><a class="u" href="#inicio">Voltar ao topo ↑</a></div></footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+
+const data = {
+  email: 'viniciusfadecastro@gmail.com',
+  curso: { inicio: '2025-02-01', fim: '2027-12-15' }
+};
+
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const now = new Date();
+const ini = day(data.curso.inicio), fim = day(data.curso.fim);
+const pct = Math.max(0, Math.min(100, Math.round((now - ini) / (fim - ini) * 100)));
+const meses = (now.getFullYear() - ini.getFullYear()) * 12 + now.getMonth() - ini.getMonth();
+const sem = Math.max(1, Math.min(6, Math.floor(meses / 6) + 1));
+document.getElementById('period').textContent = 'ADS, ' + sem + 'º semestre';
+document.getElementById('pct').textContent = pct + '% concluído';
+document.getElementById('yr').textContent = now.getFullYear();
+
+const clock = document.getElementById('clock');
+const tick = () => { clock.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }); };
+tick(); setInterval(tick, 15000);
+
+const fill = document.getElementById('fill');
+const io = new IntersectionObserver(es => {
+  es.forEach((e, i) => {
+    if (!e.isIntersecting) return;
+    e.target.style.transitionDelay = (i * 70) + 'ms';
+    e.target.classList.add('on');
+    if (e.target.contains(fill)) fill.style.width = pct + '%';
+    io.unobserve(e.target);
+  });
+}, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+const dlg = document.getElementById('cert-dlg');
+document.getElementById('open-cert').addEventListener('click', () => { try { dlg.showModal(); requestAnimationFrame(() => dlg.classList.add('in')); } catch (e) {} });
+const shut = () => { dlg.classList.remove('in'); setTimeout(() => dlg.close(), 300); };
+document.getElementById('close-cert').addEventListener('click', shut);
+dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
+dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+
+const head = document.getElementById('top');
+const onScroll = () => head.classList.toggle('sc', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+const btn = document.getElementById('copy');
+btn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(data.email); btn.textContent = 'E-mail copiado'; }
+  catch (e) { btn.textContent = data.email; }
+  setTimeout(() => { btn.textContent = 'Copiar e-mail'; }, 2200);
+});
+}
+</script>
+</body>
+</html>
