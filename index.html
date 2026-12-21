@@ -7,7 +7,7 @@
 <meta name="description" content="Vinicius de Castro, estudante de Análise e Desenvolvimento de Sistemas na Unicesumar. Projetos, formação e certificações.">
 <meta property="og:title" content="Vinicius de Castro">
 <meta property="og:description" content="Estudante de Análise e Desenvolvimento de Sistemas. Projetos, formação e certificações.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230c0c0d%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,sans-serif%27 font-size=%2730%27 font-weight=%27700%27 fill=%27%23ecebe8%27 text-anchor=%27middle%27%3Evc.%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -40,6 +40,9 @@ header{position:fixed;inset:0 0 auto;z-index:10;background:var(--bg);border-bott
 header.sc{border-color:var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
 .mono{font-weight:600;letter-spacing:-.02em;font-size:17px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;filter:grayscale(.55) contrast(1.05);box-shadow:0 0 0 1px var(--line);transition:filter .6s var(--ease),transform .6s var(--ease)}
+.brand:hover img{filter:none;transform:scale(1.06)}
 nav{display:flex;gap:28px;font-size:14px;color:var(--mute)}
 nav a{transition:color .3s}
 nav a:hover{color:var(--ink)}
@@ -47,7 +50,7 @@ nav a:hover{color:var(--ink)}
 </style>
 <header id="top">
   <div class="wrap">
-    <a class="mono" href="#inicio" aria-label="Início">vc.</a>
+    <a class="brand" href="#inicio" aria-label="Início"><img src="img/foto.jpg" width="192" height="192" alt="Foto de Vinicius"><span class="mono">vc.</span></a>
     <nav aria-label="Seções">
       <a class="u" href="#sobre">Sobre</a>
       <a class="u" href="#projetos">Projetos</a>
@@ -297,7 +300,8 @@ dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color
 </section>
 
 <style>
-.contact .mail{display:inline-block;font-size:clamp(26px,5.4vw,68px);font-weight:500;letter-spacing:-.045em;line-height:1.05;margin:0 0 40px;overflow-wrap:anywhere}
+.contact .box{container-type:inline-size}
+.contact .mail{display:inline-block;font-size:clamp(18px,4.2vw,52px);font-size:min(56px,6.1cqi);font-weight:500;letter-spacing:-.04em;line-height:1.1;margin:0 0 40px;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;font-size:15px;color:var(--mute)}
 .links a{transition:color .3s}
 .links a:hover{color:var(--ink)}
@@ -307,11 +311,12 @@ dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color
 <section class="sec wrap contact" id="contato">
   <div class="grid">
     <h2 class="rv">Contato</h2>
-    <div>
+    <div class="box">
       <p class="rv" style="margin:0 0 18px;color:var(--mute);font-size:17px">Estou aberto a estágio e vagas júnior em TI.</p>
       <a class="mail u rv" href="mailto:viniciusfadecastro@gmail.com">viniciusfadecastro@gmail.com</a>
       <div class="links rv">
         <a class="u" href="https://www.linkedin.com/in/viniciusfadecastro/">LinkedIn ↗</a>
+        <a class="u" href="https://github.com/ViniciusFelipeAC">GitHub ↗</a>
         <button class="copy" id="copy" type="button">Copiar e-mail</button>
       </div>
     </div>
