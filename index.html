@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
 <title>Portfólio Vinicius de Castro</title>
 <meta name="description" content="Vinicius de Castro, estudante de Análise e Desenvolvimento de Sistemas na Unicesumar. Projetos, formação e certificações.">
 <meta property="og:title" content="Vinicius de Castro">
@@ -13,78 +14,109 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE calmo, pessoal, poucas palavras
-   IDEA uma ficha técnica impressa: nome grande, dados alinhados em colunas finas
-   PICTURE o nome em escala de cartaz e, no projeto, uma ilustração do site entregue
-   COLOUR quase preto #0c0c0d, texto #ecebe8, cinzas quentes, azul claro #9db4ff só em detalhes
+   IDEA uma ficha técnica em placas de vidro, flutuando numa sala escura com fumaça
+   PICTURE o nome em escala de cartaz com a fumaça passando atrás e, no projeto, uma ilustração do site entregue
+   COLOUR preto e branco: fundo #0c0c0d, fumaça e vidro só em cinza, texto #ecebe8, azul claro #9db4ff só em detalhes
    TYPE Geist 300 a 600, uma família só, contraste por peso e tamanho
-   LAYOUT rótulo à esquerda, conteúdo à direita; no celular tudo empilha */
-:root{color-scheme:dark;--bg:#0c0c0d;--ink:#ecebe8;--mute:#8d8b86;--dim:#5f5d58;--line:#232322;--acc:#9db4ff;--ease:cubic-bezier(.22,1,.36,1)}
+   LAYOUT rótulo à esquerda, vidro à direita; no celular tudo empilha
+   VIDRO a classe .glass transforma qualquer bloco em vidro; raio e desfoque ficam em --r e --blur */
+:root{color-scheme:dark;--bg:#0c0c0d;--ink:#ecebe8;--mute:#c4c2bd;--dim:#bebcb7;--line:rgba(255,255,255,.11);--acc:#9db4ff;--ease:cubic-bezier(.22,1,.36,1);--r:30px;--ri:16px;--blur:14px;--grain:none}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:36px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--acc);color:var(--bg)}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.wrap{width:min(100% - max(10vw,32px),1180px);margin-inline:auto}
 .u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .u:hover,.u:focus-visible{background-size:100% 1px}
 :focus-visible{outline:1px solid var(--acc);outline-offset:4px}
+
+/* fumaça: o canvas fica atrás de tudo; o grão por cima evita faixas nos tons escuros */
+#smoke{position:fixed;top:0;left:0;z-index:-1;display:block;width:100%;height:100vh;height:100lvh;pointer-events:none}
+#smoke.nogl{background:radial-gradient(60% 55% at 82% 14%,rgba(255,255,255,.17),transparent 70%),radial-gradient(55% 45% at 18% 88%,rgba(255,255,255,.09),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--grain)}
+
+/* vidro: corpo translúcido, fumaça desfocada atrás e um fio de luz na borda, mais forte em dois cantos opostos */
+.glass{position:relative;border-radius:var(--r);background:var(--grain),linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.07) 30%,rgba(255,255,255,.05) 68%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(var(--blur)) brightness(.74);backdrop-filter:blur(var(--blur)) brightness(.74);box-shadow:0 28px 60px -28px rgba(0,0,0,.8),inset 0 1px 14px rgba(255,255,255,.07)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.17) 22%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.15) 78%,rgba(255,255,255,.44));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pane{padding:clamp(22px,3.4vw,44px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;font:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.3);cursor:pointer;transition:background .35s,transform .5s var(--ease)}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn:active{transform:scale(.96)}
+/* computador fraco (a classe lite entra sozinha) ou sistema com transparência reduzida: vidro sem desfoque */
+html.lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:rgba(10,10,11,.34)}
+html.lite .bar.glass{background-color:rgba(20,20,21,.94)}
+html.lite .spec.glass{background-color:rgba(10,10,11,.62)}
+@media (prefers-reduced-transparency:reduce){html:root .glass.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(30,30,31,.95)}}
+
 html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 html.js .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<canvas id="smoke" aria-hidden="true"></canvas>
 
 <style>
-header{position:fixed;inset:0 0 auto;z-index:10;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .4s var(--ease)}
-header.sc{border-color:var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+header{position:fixed;inset:14px 0 auto;z-index:10;pointer-events:none}
+.bar{width:min(100% - max(10vw,32px) + 24px,1204px);display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 10px 0 12px;border-radius:999px;pointer-events:auto}
+.bar.glass{-webkit-backdrop-filter:blur(16px) brightness(.5);backdrop-filter:blur(16px) brightness(.5);transition:background-color .5s}
+/* com conteúdo passando atrás, o vidro escurece para o menu continuar legível */
+header.sc .bar{background-color:rgba(10,10,11,.75)}
+.bar.lens{-webkit-backdrop-filter:url(#lens);backdrop-filter:url(#lens)}
 .mono{font-weight:600;letter-spacing:-.02em;font-size:17px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;filter:grayscale(.55) contrast(1.05);box-shadow:0 0 0 1px var(--line);transition:filter .6s var(--ease),transform .6s var(--ease)}
 .brand:hover img{filter:none;transform:scale(1.06)}
-nav{display:flex;gap:28px;font-size:14px;color:var(--mute)}
-nav a{transition:color .3s}
-nav a:hover{color:var(--ink)}
-@media(max-width:760px){nav .opt{display:none}nav{gap:20px}}
+nav{position:relative;display:flex;font-size:14px;color:#dad8d3}
+nav a{position:relative;display:flex;align-items:center;height:40px;padding:0 clamp(8px,2.4vw,15px);border-radius:999px;transition:color .3s}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a:focus-visible{outline-offset:-3px}
+.pill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.28);opacity:0;transition:transform .7s var(--ease),width .7s var(--ease),opacity .4s}
+.pill.on{opacity:1}
+@media(max-width:760px){nav .opt{display:none}.bar{width:calc(100% - 20px)}}
 </style>
 <header id="top">
-  <div class="wrap">
+  <div class="wrap bar glass" id="bar">
     <a class="brand" href="#inicio" aria-label="Início"><img src="img/foto.jpg" width="192" height="192" alt="Foto de Vinicius"><span class="mono">vc.</span></a>
     <nav aria-label="Seções">
-      <a class="u" href="#sobre">Sobre</a>
-      <a class="u" href="#projetos">Projetos</a>
-      <a class="u opt" href="#formacao">Formação</a>
-      <a class="u opt" href="#experiencia">Experiência</a>
-      <a class="u" href="#contato">Contato</a>
+      <span class="pill" id="pill" aria-hidden="true"></span>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a class="opt" href="#formacao">Formação</a>
+      <a class="opt" href="#experiencia">Experiência</a>
+      <a href="#contato">Contato</a>
     </nav>
   </div>
 </header>
 
 <style>
-.hero{padding-top:clamp(120px,18vh,180px);padding-bottom:clamp(48px,8vh,96px)}
+.hero{padding-top:clamp(120px,18vh,180px);padding-bottom:clamp(40px,7vh,80px)}
 .name{font-size:clamp(56px,12.5vw,176px);font-weight:500;line-height:.92;letter-spacing:-.055em;margin:0}
 .line{display:block;overflow:hidden;padding-bottom:.06em}
-.line>span{display:inline-block;transform:translateY(105%);animation:up 1.3s var(--ease) forwards}
+.line>span{display:inline-block;animation:up 1.3s var(--ease) both}
 .line:nth-child(2)>span{animation-delay:.12s}
-@keyframes up{to{transform:none}}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.lead{max-width:36ch;font-size:clamp(19px,2.2vw,24px);line-height:1.4;font-weight:300;color:var(--mute);margin:clamp(28px,5vh,48px) 0 0;opacity:0;animation:fade 1s var(--ease) .55s forwards}
+@keyframes up{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.lead{max-width:36ch;font-size:clamp(19px,2.2vw,24px);line-height:1.4;font-weight:300;color:var(--mute);margin:clamp(28px,5vh,48px) 0 0;animation:fade 1s var(--ease) .55s both}
 .lead b{color:var(--ink);font-weight:400}
-.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:clamp(48px,9vh,96px) 0 0;border-top:1px solid var(--line);padding-top:20px}
-.spec div{opacity:0;animation:fade 1s var(--ease) forwards}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(40px,7vh,76px) 0 0;padding:22px 0;background-color:rgba(10,10,11,.4);animation:fade 1s var(--ease) .7s both}
+.spec div{padding-inline:clamp(18px,2.4vw,30px);animation:fade 1s var(--ease) both}
+.spec div+div{border-left:1px solid var(--line)}
 .spec div:nth-child(1){animation-delay:.75s}.spec div:nth-child(2){animation-delay:.83s}.spec div:nth-child(3){animation-delay:.91s}.spec div:nth-child(4){animation-delay:.99s}
 .spec dt{font-size:13px;color:var(--dim);margin-bottom:6px}
 .spec dd{margin:0;font-size:15px;white-space:nowrap}
+.spec div:last-child dd{padding-left:16px;text-indent:-16px}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:9px;vertical-align:2px;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-@media(max-width:760px){.spec{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+@media(max-width:900px){.spec{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.spec div:nth-child(3){border-left:0}}
+@media(max-width:480px){.spec dd{white-space:normal}}
 </style>
 <main>
 <section class="hero wrap" id="inicio">
   <h1 class="name"><span class="line"><span>Vinicius</span></span><span class="line"><span>Felipe</span></span></h1>
   <p class="lead">Estudante de <b>Análise e Desenvolvimento de Sistemas</b> na Unicesumar. Procuro estágio ou vaga júnior em TI.</p>
-  <dl class="spec">
+  <dl class="spec glass">
     <div><dt>Local</dt><dd>Maringá, PR</dd></div>
     <div><dt>Curso</dt><dd id="period">ADS</dd></div>
     <div><dt>Horário local</dt><dd id="clock">00:00</dd></div>
@@ -93,54 +125,52 @@ nav a:hover{color:var(--ink)}
 </section>
 
 <style>
-.sec{border-top:1px solid var(--line);padding-block:clamp(64px,11vh,128px)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px}
+.sec{padding-block:clamp(40px,7vh,76px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:32px;align-items:baseline}
 h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
-.big{font-size:clamp(22px,2.8vw,32px);line-height:1.35;font-weight:300;letter-spacing:-.015em;margin:0;max-width:32ch}
+.big{font-size:clamp(20px,2.5vw,29px);line-height:1.4;font-weight:300;letter-spacing:-.015em;margin:0;max-width:44ch}
 .big+.big{margin-top:1em;color:var(--mute)}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 </style>
 <section class="sec wrap" id="sobre">
   <div class="grid">
     <h2 class="rv">Sobre</h2>
-    <div>
-      <p class="big rv">Estudo desenvolvimento web, banco de dados, programação e fundamentos de cibersegurança. Já entreguei um site para uma empresa, dei uma aula de robótica no SESI Maringá e participei do NASA Space Apps Challenge e do Hackathon by Elotech.</p>
-      <p class="big rv">Tenho interesse em desenvolvimento, suporte, infraestrutura, dados e segurança da informação. Aprendo rápido, leio documentação em inglês e trago da experiência administrativa o cuidado com organização e atendimento.</p>
+    <div class="glass pane rv">
+      <p class="big">Estudo desenvolvimento web, banco de dados, programação e fundamentos de cibersegurança. Já entreguei um site para uma empresa, dei uma aula de robótica no SESI Maringá e participei do NASA Space Apps Challenge e do Hackathon by Elotech.</p>
+      <p class="big">Tenho interesse em desenvolvimento, suporte, infraestrutura, dados e segurança da informação. Aprendo rápido, leio documentação em inglês e trago da experiência administrativa o cuidado com organização e atendimento.</p>
     </div>
   </div>
 </section>
 
 <style>
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(40px,6vh,64px)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,4.5vh,44px);padding:clamp(14px,3vw,40px)}
+.case+.case{margin-top:clamp(20px,3vh,32px)}
 .case h3{font-size:clamp(30px,4.2vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1.05;margin:0 0 18px}
 .case .desc{color:var(--mute);font-size:17px;margin:0 0 28px;max-width:44ch}
 .facts{margin:0 0 28px;display:grid;gap:0}
 .facts div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
 .facts dt{color:var(--dim)}
 .facts dd{margin:0}
-.visit{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;font-size:15px;transition:border-color .3s,color .3s}
-.visit:hover{border-color:var(--acc);color:var(--acc)}
-.visit .arr{transition:transform .5s var(--ease)}
-.visit:hover .arr{transform:translate(3px,-3px)}
-.case+.case{border-top:1px solid var(--line);padding-top:clamp(48px,7vh,80px);margin-top:clamp(48px,7vh,80px)}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translate(3px,-3px)}
 .gal{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px}
-.ph{margin:0;border-radius:10px;overflow:hidden;background:#161615}
+.ph{margin:0;border-radius:var(--ri);overflow:hidden;background:#161615}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .ph:hover img{transform:scale(1.035)}
 .tall{grid-row:1/3}
 .tall img{aspect-ratio:896/1210}
-.flow{list-style:none;margin:0;padding:18px;border:1px solid var(--line);border-radius:10px;display:grid;gap:14px;align-content:center;counter-reset:f}
-.flow li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;font-size:14px;align-items:baseline;position:relative}
+.flow{list-style:none;margin:0;padding:18px;border-radius:var(--ri);background:rgba(8,8,9,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:grid;gap:14px;align-content:center;counter-reset:f}
+.flow li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;font-size:14px;align-items:baseline;position:relative}
 .flow b{font-weight:500}
 .flow span{color:var(--mute)}
 .flow li+li::before{content:"";position:absolute;left:1.2em;top:-12px;width:1px;height:10px;background:var(--dim)}
-@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.case .shot,.case .gal{order:-1}}
+@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.case .shot,.case .gal{order:-1}.case .txt{padding:0 8px 10px}}
 @media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}.tall{grid-row:auto}}
 </style>
 <style>
 .shot{margin:0}
 .shot a{display:block}
-.win{background:#e4e1db;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #2a2a29;transition:transform .9s var(--ease)}
+.win{background:#e4e1db;border-radius:var(--ri);overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);transition:transform .9s var(--ease)}
 .shot:hover .win{transform:translateY(-6px)}
 .bar3{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#e4e1db}
 .bar3 i{width:9px;height:9px;border-radius:50%;background:#c9c5bd}
@@ -156,8 +186,8 @@ h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
   </div>
 
 
-  <article class="case">
-    <div class="rv">
+  <article class="case glass rv">
+    <div class="txt">
       <h3>Office Pethimarca</h3>
       <p class="desc">Site institucional de página única para uma fábrica de cadeiras e móveis corporativos de Sarandi, PR. O objetivo era mostrar o catálogo inteiro em um só lugar e levar o visitante direto para um pedido de orçamento pelo WhatsApp.</p>
       <dl class="facts">
@@ -166,9 +196,9 @@ h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
         <div><dt>Catálogo</dt><dd>5 linhas: auditório, escritório, presidente, white e escolar</dd></div>
         <div><dt>Conteúdo</dt><dd>Catálogo por linha, vitrine de clientes, contato e orçamento via WhatsApp</dd></div>
       </dl>
-      <a class="visit" href="https://officepethimarca.com.br">officepethimarca.com.br <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://officepethimarca.com.br">officepethimarca.com.br <span class="arr" aria-hidden="true">↗</span></a>
     </div>
-    <figure class="shot rv">
+    <figure class="shot">
       <a href="https://officepethimarca.com.br" aria-label="Abrir o site Office Pethimarca">
         <div class="win">
           <div class="bar3"><i></i><i></i><i></i><span>officepethimarca.com.br</span></div>
@@ -178,8 +208,8 @@ h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
     </figure>
   </article>
 
-  <article class="case">
-    <div class="rv">
+  <article class="case glass rv">
+    <div class="txt">
       <h3>Lixeira inteligente com ESP32</h3>
       <p class="desc">Aula de robótica que dei no SESI Maringá para o 2º ano do ensino médio. O desafio da turma foi construir uma lixeira que percebe quando alguém se aproxima e abre a tampa sozinha, sem ninguém precisar encostar. Os alunos montaram o circuito, programaram e viram o projeto funcionar na prática.</p>
       <dl class="facts">
@@ -188,9 +218,9 @@ h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
         <div><dt>Hardware</dt><dd>ESP32, sensor ultrassônico e servo motor</dd></div>
         <div><dt>Programação</dt><dd>Arduino (C/C++)</dd></div>
       </dl>
-      <a class="visit" href="https://www.linkedin.com/feed/update/urn:li:activity:7518345682160840704/">Ver publicação no LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7518345682160840704/">Ver publicação no LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
     </div>
-    <div class="gal rv">
+    <div class="gal">
       <figure class="ph tall"><img src="img/dupla.jpg" width="896" height="1210" loading="lazy" alt="Dois participantes segurando o protótipo da lixeira inteligente, com o código do projeto na tela ao fundo"></figure>
       <figure class="ph"><img src="img/turma.jpg" width="800" height="449" loading="lazy" alt="Turma do 2º ano do SESI Maringá reunida com a lixeira inteligente"></figure>
       <ol class="flow" aria-label="Como a lixeira funciona">
@@ -203,45 +233,44 @@ h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
 </section>
 
 <style>
-.list{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
-a.row:hover{padding-left:14px}
-a.row:hover h3{color:var(--acc)}
-.row h3{font-size:clamp(19px,2vw,24px);font-weight:400;letter-spacing:-.015em;margin:0;transition:color .4s}
+.list{padding:4px clamp(20px,3vw,36px)}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row h3{font-size:clamp(19px,2vw,24px);font-weight:400;letter-spacing:-.015em;line-height:1.35;margin:0}
 .row p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:52ch}
 .yr{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .barw{grid-column:1/-1}
-.track{height:2px;background:var(--line);position:relative;overflow:hidden}
-.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width 1.8s var(--ease) .2s}
+.track{height:6px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 1px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:var(--ink);transition:width 1.8s var(--ease) .2s}
 .barlab{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim);margin-top:10px;font-variant-numeric:tabular-nums}
-.sub{margin-top:clamp(48px,7vh,80px)}
+.sub{margin-top:clamp(20px,3vh,32px)}
 .cert{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
 .thumb{display:block;padding:0;border:0;background:none;cursor:zoom-in;color:var(--mute);font:inherit;font-size:13px;text-align:left}
-.thumb img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--line);transition:transform .7s var(--ease)}
+.thumb img{display:block;width:100%;height:auto;border-radius:var(--ri);box-shadow:0 14px 30px -14px rgba(0,0,0,.7);transition:transform .7s var(--ease)}
 .thumb:hover img{transform:translateY(-4px) rotate(-.6deg)}
 .thumb span{display:block;margin-top:10px;transition:color .3s}
 .thumb:hover span{color:var(--ink)}
 .part{grid-template-columns:116px minmax(0,2fr) minmax(0,1fr);align-items:center}
-.logo{display:grid;place-items:center;height:68px;background:#fff;border-radius:10px;padding:10px 14px;transition:transform .6s var(--ease)}
+.logo{display:grid;place-items:center;height:68px;background:#fff;border-radius:var(--ri);padding:10px 14px;transition:transform .6s var(--ease)}
 .logo img{max-width:100%;max-height:48px;width:auto;height:auto;display:block}
 .part:hover .logo{transform:scale(1.04)}
-dialog{border:0;padding:0;background:none;max-width:min(92vw,1100px);opacity:0;transform:scale(.97);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+dialog.glass{position:fixed;border:0;padding:12px;border-radius:28px;color:inherit;max-width:min(92vw,1100px);opacity:0;transform:scale(.97);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 dialog[open].in{opacity:1;transform:none}
-dialog::backdrop{background:rgba(6,6,7,.86)}
-dialog img{display:block;width:100%;height:auto;border-radius:10px}
-dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid #3a3a38;border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer}
+dialog::backdrop{background:rgba(6,6,7,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+dialog img{display:block;width:100%;height:auto;border-radius:var(--ri)}
+dialog .btn{display:flex;margin:12px auto 0}
 @media(max-width:600px){.row,.cert{grid-template-columns:minmax(0,1fr)}.yr{text-align:left;grid-row:1}.part{grid-template-columns:88px minmax(0,1fr)}.part .yr{display:none}.logo{height:56px;padding:8px 10px}.logo img{max-height:40px}}
 </style>
 <section class="sec wrap" id="formacao">
   <div class="grid">
     <h2 class="rv">Formação</h2>
-    <div class="list">
-      <div class="row rv">
+    <div class="list glass rv">
+      <div class="row">
         <div><h3>Análise e Desenvolvimento de Sistemas</h3><p>Unicesumar, tecnólogo, em andamento</p></div>
         <div class="yr">2025 a 2027</div>
         <div class="barw"><div class="track"><div class="fill" id="fill"></div></div><div class="barlab"><span id="pct">0% concluído</span><span>Conclusão prevista em 2027</span></div></div>
       </div>
-      <div class="row rv">
+      <div class="row">
         <div><h3>Ensino médio</h3><p>Colégio Objetivo, concluído</p></div>
         <div class="yr">2022 a 2024</div>
       </div>
@@ -249,8 +278,8 @@ dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color
   </div>
   <div class="grid sub" id="certificacoes">
     <h2 class="rv">Certificações</h2>
-    <div class="list">
-      <div class="row cert rv">
+    <div class="list glass rv">
+      <div class="row cert">
         <div><h3>Cibersegurança do Zero à Prática</h3><p>Curso Santander pela Santander Open Academy. Fundamentos de segurança da informação, principais ameaças digitais e boas práticas de proteção de dados.</p></div>
         <button class="thumb" type="button" id="open-cert" aria-label="Ver certificado em tamanho maior"><img src="img/certificado-santander.png" width="1110" height="513" loading="lazy" alt="Certificado da Santander Open Academy em nome de Vinicius Felipe Amstalden de Castro, Curso Santander Cibersegurança do Zero à Prática"><span>Ver certificado</span></button>
       </div>
@@ -261,8 +290,8 @@ dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color
 <section class="sec wrap" id="experiencia">
   <div class="grid">
     <h2 class="rv">Experiência</h2>
-    <div class="list">
-      <div class="row rv">
+    <div class="list glass rv">
+      <div class="row">
         <div><h3>Assistente administrativo</h3><p>Imobiliária Ivaiporã. Organização de documentos e controle de informações, atendimento a clientes e apoio à equipe nas demandas do dia a dia, sempre com ferramentas digitais para registrar e organizar dados.</p></div>
         <div class="yr">2022 a 2024</div>
       </div>
@@ -270,31 +299,31 @@ dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color
   </div>
   <div class="grid sub">
     <h2 class="rv">Participações</h2>
-    <div class="list">
-      <div class="row part rv"><span class="logo"><img src="img/logo-nasa.png" width="200" height="164" alt="Logo da NASA"></span><div><h3>NASA International Space Apps Challenge</h3><p>Hackathon internacional com desafios propostos pela NASA.</p></div><div class="yr">Hackathon</div></div>
-      <div class="row part rv"><span class="logo"><img src="img/logo-elotech.png" width="300" height="67" alt="Logo da Elotech"></span><div><h3>Hackathon by Elotech</h3><p>Desenvolvimento de uma solução em equipe, com prazo curto.</p></div><div class="yr">Hackathon</div></div>
-      <div class="row part rv"><span class="logo"><img src="img/logo-oba.png" width="300" height="161" alt="Logo da OBA"></span><div><h3>Olimpíada Brasileira de Astronomia e Astronáutica</h3><p>Olimpíada nacional de astronomia e astronáutica para estudantes.</p></div><div class="yr">Olimpíada</div></div>
+    <div class="list glass rv">
+      <div class="row part"><span class="logo"><img src="img/logo-nasa.png" width="200" height="164" alt="Logo da NASA"></span><div><h3>NASA International Space Apps Challenge</h3><p>Hackathon internacional com desafios propostos pela NASA.</p></div><div class="yr">Hackathon</div></div>
+      <div class="row part"><span class="logo"><img src="img/logo-elotech.png" width="300" height="67" alt="Logo da Elotech"></span><div><h3>Hackathon by Elotech</h3><p>Desenvolvimento de uma solução em equipe, com prazo curto.</p></div><div class="yr">Hackathon</div></div>
+      <div class="row part"><span class="logo"><img src="img/logo-oba.png" width="300" height="161" alt="Logo da OBA"></span><div><h3>Olimpíada Brasileira de Astronomia e Astronáutica</h3><p>Olimpíada nacional de astronomia e astronáutica para estudantes.</p></div><div class="yr">Olimpíada</div></div>
     </div>
   </div>
 </section>
 
 <style>
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.sk{padding:20px 0;border-top:1px solid var(--line)}
-.sk h3{font-size:15px;font-weight:500;margin:0 0 6px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;--r:24px}
+.sk{padding:22px 24px}
+.sk h3{font-size:16px;font-weight:500;margin:0 0 6px}
 .sk p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 <section class="sec wrap" id="competencias">
   <div class="grid">
     <h2 class="rv">Competências</h2>
     <div class="skills">
-      <div class="sk rv"><h3>Desenvolvimento web</h3><p>HTML, CSS e JavaScript</p></div>
-      <div class="sk rv"><h3>Programação</h3><p>Lógica de programação, linguagem C e orientação a objetos</p></div>
-      <div class="sk rv"><h3>Banco de dados</h3><p>MySQL e fundamentos de SQL</p></div>
-      <div class="sk rv"><h3>Sistemas e infraestrutura</h3><p>Linux, sistemas operacionais e informática em geral</p></div>
-      <div class="sk rv"><h3>Segurança da informação</h3><p>Fundamentos de cibersegurança e proteção de dados</p></div>
-      <div class="sk rv"><h3>Idiomas</h3><p>Português nativo. Inglês avançado, para documentação técnica e conversação.</p></div>
+      <div class="sk glass rv"><h3>Desenvolvimento web</h3><p>HTML, CSS e JavaScript</p></div>
+      <div class="sk glass rv"><h3>Programação</h3><p>Lógica de programação, linguagem C e orientação a objetos</p></div>
+      <div class="sk glass rv"><h3>Banco de dados</h3><p>MySQL e fundamentos de SQL</p></div>
+      <div class="sk glass rv"><h3>Sistemas e infraestrutura</h3><p>Linux, sistemas operacionais e informática em geral</p></div>
+      <div class="sk glass rv"><h3>Segurança da informação</h3><p>Fundamentos de cibersegurança e proteção de dados</p></div>
+      <div class="sk glass rv"><h3>Idiomas</h3><p>Português nativo. Inglês avançado, para documentação técnica e conversação.</p></div>
     </div>
   </div>
 </section>
@@ -305,19 +334,18 @@ dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;font-size:15px;color:var(--mute)}
 .links a{transition:color .3s}
 .links a:hover{color:var(--ink)}
-.copy{font:inherit;font-size:14px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:border-color .3s,color .3s}
-.copy:hover{border-color:var(--mute);color:var(--ink)}
+.links .btn{font-size:14px}
 </style>
 <section class="sec wrap contact" id="contato">
   <div class="grid">
     <h2 class="rv">Contato</h2>
-    <div class="box">
-      <p class="rv" style="margin:0 0 18px;color:var(--mute);font-size:17px">Estou aberto a estágio e vagas júnior em TI.</p>
-      <a class="mail u rv" href="mailto:viniciusfadecastro@gmail.com">viniciusfadecastro@gmail.com</a>
-      <div class="links rv">
+    <div class="box glass pane rv">
+      <p style="margin:0 0 18px;color:var(--mute);font-size:17px">Estou aberto a estágio e vagas júnior em TI.</p>
+      <a class="mail u" href="mailto:viniciusfadecastro@gmail.com">viniciusfadecastro@gmail.com</a>
+      <div class="links">
         <a class="u" href="https://www.linkedin.com/in/viniciusfadecastro/">LinkedIn ↗</a>
         <a class="u" href="https://github.com/ViniciusFelipeAC">GitHub ↗</a>
-        <button class="copy" id="copy" type="button">Copiar e-mail</button>
+        <button class="btn" id="copy" type="button">Copiar e-mail</button>
       </div>
     </div>
   </div>
@@ -325,9 +353,9 @@ dialog button{display:block;margin:14px auto 0;font:inherit;font-size:14px;color
 </main>
 
 <style>
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:32px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:32px;font-size:13px;color:var(--mute)}
 </style>
-<dialog id="cert-dlg" aria-label="Certificado"><img src="img/certificado-santander.png" width="1110" height="513" alt="Certificado da Santander Open Academy, Curso Santander Cibersegurança do Zero à Prática"><button type="button" id="close-cert">Fechar</button></dialog>
+<dialog class="glass" id="cert-dlg" aria-label="Certificado"><img src="img/certificado-santander.png" width="1110" height="513" alt="Certificado da Santander Open Academy, Curso Santander Cibersegurança do Zero à Prática"><button class="btn" type="button" id="close-cert">Fechar</button></dialog>
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Vinicius Felipe Amstalden de Castro</span><a class="u" href="#inicio">Voltar ao topo ↑</a></div></footer>
 
 <script>
@@ -373,8 +401,30 @@ dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
 dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 
 const head = document.getElementById('top');
-const onScroll = () => head.classList.toggle('sc', scrollY > 8);
+const pill = document.getElementById('pill');
+const links = [...document.querySelectorAll('nav a')], secs = [...document.querySelectorAll('main > section')];
+let cur = null;
+const mark = force => {
+  const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  const sec = end ? secs[secs.length - 1] : secs.filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop() || secs[0];
+  if (sec.id === cur && !force) return;
+  cur = sec.id;
+  const on = links.find(a => a.hash === '#' + cur);
+  links.forEach(a => a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  const show = !!on && on.offsetWidth > 0;
+  if (show) {
+    const jump = !pill.classList.contains('on');
+    if (jump) pill.style.transition = 'opacity .4s';
+    pill.style.width = on.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    if (jump) { pill.getBoundingClientRect(); pill.style.transition = ''; }
+  }
+  pill.classList.toggle('on', show);
+};
+const onScroll = () => { head.classList.toggle('sc', scrollY > 8); mark(); };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+addEventListener('resize', () => mark(true));
+document.fonts.ready.then(() => mark(true));
 
 const btn = document.getElementById('copy');
 btn.addEventListener('click', async () => {
@@ -382,6 +432,174 @@ btn.addEventListener('click', async () => {
   catch (e) { btn.textContent = data.email; }
   setTimeout(() => { btn.textContent = 'Copiar e-mail'; }, 2200);
 });
+}
+</script>
+
+<script>
+/* Fumaça do fundo, em WebGL puro. Para ajustar, mexa só nestes números. */
+{
+const SMOKE = {
+  forca: 1,        // densidade da fumaça: .5 discreta, 2 carregada
+  velocidade: 1,   // 0 para, 2 dobra
+  pixels: 180000,  // resolução interna; a fumaça é macia, não precisa de mais
+  fps: 30
+};
+
+const frag = `
+precision highp float;
+uniform vec2 tela;
+uniform float tempo, sobe, forca, luz;
+
+vec2 acaso(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.xx + q.yz) * q.zy) * 2. - 1.;
+}
+float ruido(vec2 p) {
+  vec2 i = floor(p), f = p - i, u = f * f * f * (f * (f * 6. - 15.) + 10.);
+  return mix(mix(dot(acaso(i), f), dot(acaso(i + vec2(1, 0)), f - vec2(1, 0)), u.x),
+             mix(dot(acaso(i + vec2(0, 1)), f - vec2(0, 1)), dot(acaso(i + vec2(1, 1)), f - vec2(1, 1)), u.x), u.y);
+}
+const mat2 gira = mat2(.8, .6, -.6, .8);
+/* para que lado o valor cresce em cada ponto */
+vec2 rampa(vec2 p) {
+  vec2 i = floor(p), f = p - i, u = f * f * f * (f * (f * 6. - 15.) + 10.), du = 30. * f * f * (f * (f - 2.) + 1.);
+  vec2 a = acaso(i), b = acaso(i + vec2(1, 0)), c = acaso(i + vec2(0, 1)), d = acaso(i + vec2(1, 1));
+  float va = dot(a, f), vb = dot(b, f - vec2(1, 0)), vc = dot(c, f - vec2(0, 1)), vd = dot(d, f - vec2(1, 1));
+  return a + u.x * (b - a) + u.y * (c - a) + u.x * u.y * (a - b - c + d) + du * (u.yx * (va - vb - vc + vd) + vec2(vb, vc) - va);
+}
+float quatro(vec2 p) {
+  float v = 0., a = .5;
+  for (int i = 0; i < 4; i++) { v += a * ruido(p); p = gira * p * 2.03 + 7.1; a *= .5; }
+  return v;
+}
+/* vento em redemoinho: gira o desenho sem juntar nem abrir buraco */
+vec2 vento(vec2 p) {
+  vec2 g = .5 * rampa(p) + .5075 * rampa(gira * p * 2.03 + 7.1) * gira;
+  return vec2(g.y, -g.x);
+}
+void main() {
+  vec2 v = gl_FragCoord.xy / tela * 2. - 1.;
+  vec2 p = (gl_FragCoord.xy - .5 * tela) / min(tela.y, tela.x * 1.25) * 1.25;
+  p.y -= sobe;
+  float t = tempo * .08;
+  vec2 o = p;
+  for (int i = 0; i < 5; i++) o += vento(o * .9 + vec2(t * .35, -t * .5) + float(i) * .13) * .16;
+  float f = quatro(o * 1.1 + vec2(-t * .2, -t * .6)) + .35 * quatro(o * 2.3 + 3. - vec2(0, t));
+  float s = smoothstep(-.3, .52, f);
+  /* mais clara no lado direito, livre de texto; no celular fica por igual */
+  float lado = tela.x > tela.y ? mix(.38, 1.05, smoothstep(-.9, .7, v.x + v.y * .35)) : .55;
+  /* o brilho tem teto: por mais densa que ela fique, nunca apaga o texto */
+  float fumo = 1. - exp(-(s * s * 2.8 + s * .15) * forca);
+  float tom = .036 + .45 * fumo * lado * luz;
+  tom += acaso(gl_FragCoord.xy + fract(tempo) * 61.).x / 255.;
+  gl_FragColor = vec4(vec3(tom), 1);
+}`;
+
+const root = document.documentElement, cv = document.getElementById('smoke');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let gl, u, raf = 0, last = 0, time = 25, up = 0, intro = 0, slow = 0;
+
+/* grão bem fino, usado no fundo e no vidro */
+{
+  const g = document.createElement('canvas'), n = g.width = g.height = 160, c = g.getContext('2d'), d = c.createImageData(n, n);
+  for (let i = 0; i < d.data.length; i += 4) { d.data.fill(Math.random() < .5 ? 0 : 255, i, i + 3); d.data[i + 3] = Math.random() * 8; }
+  c.putImageData(d, 0, 0);
+  root.style.setProperty('--grain', 'url(' + g.toDataURL() + ') 0 0/' + n / Math.max(1, devicePixelRatio) + 'px');
+}
+
+const size = () => {
+  const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(.5, Math.sqrt(SMOKE.pixels / (w * h)));
+  const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+  if (cv.width === W && cv.height === H) return;
+  cv.width = W; cv.height = H;
+  gl.viewport(0, 0, cv.width, cv.height);
+};
+const paint = () => {
+  /* na abertura a fumaça brilha; dali para baixo vira neblina, mais densa e mais escura, para a leitura */
+  const k = Math.min(1, scrollY / innerHeight);
+  gl.uniform2f(u.tela, cv.width, cv.height);
+  gl.uniform1f(u.tempo, time); gl.uniform1f(u.sobe, up);
+  gl.uniform1f(u.forca, SMOKE.forca * (1 + 1.4 * k)); gl.uniform1f(u.luz, (1 - .43 * k) * intro * (2 - intro));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+};
+const loop = now => {
+  raf = requestAnimationFrame(loop);
+  const dt = now - last;
+  if (dt < 1000 / SMOKE.fps - 4) return;
+  last = now;
+  const s = Math.min(dt, 100) / 1000;
+  time += s * SMOKE.velocidade;
+  intro = Math.min(1, intro + s / 2.4);
+  up += (scrollY / innerHeight * .2 - up) * Math.min(1, s * 3);
+  paint();
+  /* se a máquina não acompanha por uns 3 segundos, tira o desfoque do vidro e alivia a fumaça */
+  slow = dt > 55 && dt < 400 ? slow + 1 : Math.max(0, slow - 2);
+  if (slow > 50) { root.classList.add('lite'); SMOKE.pixels /= 3; size(); slow = -1e9; }
+};
+const play = () => {
+  cancelAnimationFrame(raf); size();
+  if (calm.matches) { intro = 1; up = 0; paint(); } else { last = performance.now(); raf = requestAnimationFrame(loop); }
+};
+const boot = () => {
+  gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+  if (!gl) return cv.classList.add('nogl');
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'], [gl.FRAGMENT_SHADER, frag]]) {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+  }
+  gl.bindAttribLocation(prog, 0, 'a'); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.classList.add('nogl'); return; }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  u = Object.fromEntries(['tela', 'tempo', 'sobe', 'forca', 'luz'].map(n => [n, gl.getUniformLocation(prog, n)]));
+  play();
+};
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); });
+cv.addEventListener('webglcontextrestored', boot);
+addEventListener('resize', () => { if (u) { size(); paint(); } });
+calm.addEventListener('change', () => { if (u) play(); });
+boot();
+}
+</script>
+
+<script>
+/* Lente da barra: no Chrome e no Edge a borda do vidro entorta o que passa por trás, como no iOS.
+   Safari e Firefox não aceitam esse filtro e ficam com o desfoque comum do CSS. */
+{
+const bar = document.getElementById('bar');
+const chromium = !!navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === 'Chromium');
+if (chromium && matchMedia('(min-width:761px)').matches) {
+  document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB" x="0" y="0">
+    <feImage x="0" y="0" preserveAspectRatio="none" result="mapa"/>
+    <feDisplacementMap in="SourceGraphic" in2="mapa" scale="70" xChannelSelector="R" yChannelSelector="G" result="torto"/>
+    <feGaussianBlur in="torto" stdDeviation="9" result="fosco"/>
+    <feComponentTransfer in="fosco" result="escuro"><feFuncR type="linear" slope=".5"/><feFuncG type="linear" slope=".5"/><feFuncB type="linear" slope=".5"/></feComponentTransfer>
+    <feColorMatrix in="mapa" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="aro"/>
+    <feComposite in="torto" in2="aro" operator="in" result="borda"/>
+    <feMerge><feMergeNode in="escuro"/><feMergeNode in="borda"/></feMerge></filter></svg>`);
+  const filter = document.getElementById('lens'), img = filter.querySelector('feImage');
+  const draw = () => {
+    const w = bar.offsetWidth, h = bar.offsetHeight, r = h / 2, rim = r * .8;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'), d = x.createImageData(w, h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      /* direção e distância até a borda da cápsula */
+      const px = i + .5 - w / 2, py = j + .5 - r, qx = Math.sign(px) * Math.max(0, Math.abs(px) - (w / 2 - r));
+      const len = Math.hypot(qx, py) || 1, t = Math.min(1, Math.max(0, r - len) / rim);
+      const m = 1 - Math.sqrt(1 - (1 - t) ** 2), k = (j * w + i) * 4;
+      d.data[k] = 127.5 - qx / len * m * 127; d.data[k + 1] = 127.5 - py / len * m * 127;
+      d.data[k + 2] = 255 * Math.max(0, 1 - t * 2.4) ** 1.5; d.data[k + 3] = 255;
+    }
+    x.putImageData(d, 0, 0);
+    for (const el of [filter, img]) { el.setAttribute('width', w); el.setAttribute('height', h); }
+    img.setAttribute('href', c.toDataURL());
+  };
+  draw(); bar.classList.add('lens');
+  new ResizeObserver(draw).observe(bar);
+}
 }
 </script>
 </body>
